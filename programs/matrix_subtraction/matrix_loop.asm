@@ -1,0 +1,87 @@
+ORG 0x00
+
+LDA COUNT
+
+LOOP:
+    ADD START_M1
+    STA ADDR_OP_M1
+
+    LDA COUNT
+    ADD START_M2
+    STA ADDR_OP_M2
+
+    LDA COUNT
+    ADD START_MR
+    STA ADDR_OP_MR
+
+    DB 0x20
+    ADDR_OP_M2: DB 0
+
+    STA TEMP
+
+    DB 0x20
+    ADDR_OP_M1: DB 0
+
+    SUB TEMP
+
+    DB 0x10
+    ADDR_OP_MR: DB 0
+
+    LDA COUNT
+
+    SUB ONE
+    JN DONE
+    STA COUNT
+    JMP LOOP
+
+DONE:
+    HLT
+
+
+ORG 0x80
+M1_1: DB 8
+M1_2: DB 5
+M1_3: DB 3
+
+M1_4: DB 4
+M1_5: DB 9
+M1_6: DB 7
+
+M1_7: DB 6
+M1_8: DB 2
+M1_9: DB 1
+
+ORG 0x90
+M2_1: DB 2
+M2_2: DB 3
+M2_3: DB 1
+
+M2_4: DB 5
+M2_5: DB 4
+M2_6: DB 2
+
+M2_7: DB 1
+M2_8: DB 6
+M2_9: DB 3
+
+
+ORG 0XA0
+MR_1: DB 0
+MR_2: DB 0
+MR_3: DB 0
+
+MR_4: DB 0
+MR_5: DB 0
+MR_6: DB 0
+
+MR_7: DB 0
+MR_8: DB 0
+MR_9: DB 0
+
+ORG 0xB0
+START_M1: DB 0x80
+START_M2: DB 0x90
+START_MR: DB 0xA0
+COUNT: DB 8
+ONE: DB 1
+TEMP: DB 0

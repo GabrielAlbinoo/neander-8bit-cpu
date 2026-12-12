@@ -1,0 +1,23 @@
+ORG 0x00
+
+MULT:
+    LDA RESULT
+    ADD A
+    STA RESULT
+
+    LDA B
+    SUB ONE
+    STA B
+
+JZ DONE
+JMP MULT
+
+DONE:
+LDA RESULT
+HLT
+
+ORG 0x80
+A: DB 9
+B: DB 5
+RESULT: DB 0
+ONE: DB 1
